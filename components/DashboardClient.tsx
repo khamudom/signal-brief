@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import type { Signal } from "@/types/signal";
 import { getStoredState } from "@/lib/storage";
 import SignalList from "./SignalList";
@@ -71,15 +72,25 @@ function groupSignals(signals: Signal[], stored: ReturnType<typeof getStoredStat
 }
 
 export default function DashboardClient({ signals }: DashboardClientProps) {
+  const router = useRouter();
   const [, setTick] = useState(0);
   const [timerActive, setTimerActive] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(600); // 10 min
   const [stored, setStored] = useState<ReturnType<typeof getStoredState>>({});
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
   const refresh = useCallback(() => {
     setStored(getStoredState());
     setTick((t) => t + 1);
   }, []);
+
+  const refreshNews = useCallback(() => {
+    setIsRefreshing(true);
+    router.refresh();
+    setStored(getStoredState());
+    setTick((t) => t + 1);
+    setTimeout(() => setIsRefreshing(false), 2000);
+  }, [router]);
 
   useEffect(() => {
     setStored(getStoredState());
@@ -137,6 +148,15 @@ export default function DashboardClient({ signals }: DashboardClientProps) {
         <span className={styles.signalCount}>
           ~{signals.length} signals · scan in 10 min
         </span>
+        <button
+          type="button"
+          className={styles.timerBtn}
+          onClick={refreshNews}
+          disabled={isRefreshing}
+          aria-label="Refresh news"
+        >
+          {isRefreshing ? "Refreshing…" : "Refresh"}
+        </button>
         {!timerActive ? (
           <button
             type="button"

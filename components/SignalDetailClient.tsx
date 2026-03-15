@@ -57,9 +57,6 @@ export default function SignalDetailClient({ signal }: SignalDetailClientProps) 
           />
         </div>
       )}
-      {signal.summary && (
-        <p className={styles.summary}>{signal.summary}</p>
-      )}
       {signal.content && (
         <div className={styles.content}>
           {stripHtml(signal.content)}

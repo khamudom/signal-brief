@@ -68,13 +68,6 @@
   margin-bottom: 12px;
 }
 
-.summary {
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--text-secondary);
-  margin-bottom: 16px;
-}
-
 .content {
   font-size: 15px;
   line-height: 1.7;
