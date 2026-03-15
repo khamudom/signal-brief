@@ -1,12 +1,29 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8f7f5;
+  --foreground: #1a1a1a;
+  --text-secondary: #555;
+  --border: #e5e3df;
+  --accent: #2d7a7a;
+  --accent-hover: #246666;
+  --impact-high: #c4a035;
+  --impact-medium: #4a7c9e;
+  --impact-low: #8a8a8a;
+  --card-bg: #ffffff;
+  --max-width: 720px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #1a1a1a;
     --foreground: #ededed;
+    --text-secondary: #999;
+    --border: #333;
+    --accent: #3d9d9d;
+    --accent-hover: #4db8b8;
+    --impact-high: #d4b045;
+    --impact-medium: #5a9cbe;
+    --impact-low: #6a6a6a;
+    --card-bg: #242424;
   }
 }
 
@@ -19,7 +36,8 @@ body {
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -33,6 +51,10 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
 }
 
 @media (prefers-color-scheme: dark) {

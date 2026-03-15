@@ -1,0 +1,22 @@
+.nav {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.link:hover {
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.linkActive {
+  color: var(--accent);
+}
